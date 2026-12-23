@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta name="robots" content="noindex,noarchive"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light"><title>国内金银观察 · 上金所</title><link rel="stylesheet" href="./styles.css"><script defer src="./app.js"></script></head>
+<body class="domestic-dashboard">
+<a class="skip-link" href="#main">跳到数据内容</a>
+<aside class="sidebar" aria-label="国内数据主导航">
+<a class="brand" href="./" aria-label="国内金银观察首页"><span class="brand-symbol" aria-hidden="true">S<span>•</span></span><span>国内<br><small>金银观察</small></span></a>
+<div class="rail-label">数据工作台</div>
+<nav class="nav-list sheet-tabs" role="tablist" aria-label="数据板块" aria-orientation="vertical">
+<button class="nav-item" id="tab-market" role="tab" aria-selected="true" aria-controls="analysis-panel" data-tab="market" disabled><span class="nav-icon" aria-hidden="true">⌁</span>行情<span class="nav-index">01</span></button>
+<button class="nav-item" id="tab-deferred" role="tab" aria-selected="false" aria-controls="analysis-panel" aria-label="递延费与支付方向" data-tab="deferred" tabindex="-1" disabled><span class="nav-icon" aria-hidden="true">⇄</span>递延交收<span class="nav-index">02</span></button>
+<button class="nav-item" id="tab-weekly" role="tab" aria-selected="false" aria-controls="analysis-panel" data-tab="weekly" tabindex="-1" disabled><span class="nav-icon" aria-hidden="true">▤</span>交割库存<span class="nav-index">03</span></button>
+<button class="nav-item" id="tab-lease" role="tab" aria-selected="false" aria-controls="analysis-panel" aria-label="黄金拆借参考费率" data-tab="lease" tabindex="-1" disabled><span class="nav-icon" aria-hidden="true">▦</span>拆借费率<span class="nav-index">04</span></button>
+</nav>
+<div class="rail-bottom"><span class="live-dot"></span><span>Wind 数据 · 历史快照<br><small>日、周、月频分别观察</small></span></div>
+<div class="rail-footnote">SHANGHAI GOLD EXCHANGE<br>原始口径与数值保留</div>
+</aside>
+<div class="workspace">
+<header class="topbar"><nav id="exchange-navigation" class="exchange-navigation" aria-label="交易所看板"><a href="https://nick0122zhang.github.io/comex-dashboard/">COMEX</a><a href="./" aria-current="page">上金所</a></nav><span class="breadcrumb">研究工作台 <span>/</span> 国内金银 <span>/</span> <strong id="breadcrumb-view">行情走势</strong></span><div class="topbar-actions"><button class="text-button" id="reload"><span aria-hidden="true">↻</span> 刷新</button></div></header>
+<main id="main" tabindex="-1">
+<div class="page-heading"><div><div class="eyebrow">DOMESTIC / PRECIOUS METALS</div><h1>国内金银观察</h1><p>上海黄金交易所 · 行情、交收与库存</p></div><div class="archive-badge"><span class="live-dot"></span><div>上金所 · Wind<small>历史数据</small></div></div></div>
+<p id="load-status" class="notice collection-status" role="status">正在读取数据…</p>
+<p id="update-status" class="notice quality-banner" role="status"></p>
+<div id="content" hidden>
+<section class="filters filterbar" aria-label="图表筛选">
+<div class="filter-row"><label><span id="selection-label">合约</span><select id="selection"></select></label><div id="presets" class="presets" role="group" aria-label="快捷时间范围">
+<button data-range="5d">近5日</button><button data-range="1w">1周</button><button data-range="1m">1个月</button><button data-range="3m" aria-pressed="true">3个月</button><button data-range="6m">半年</button><button data-range="12m">12个月</button><button data-range="all">全部</button>
+</div></div>
+<details class="custom-period"><summary>自定义日期</summary><div class="filter-row"><label>开始日期<input id="start-date" type="date"></label><span>至</span><label>结束日期<input id="end-date" type="date"></label><button id="apply-range">应用日期</button></div></details><p id="range-info" aria-live="polite"></p>
+<p id="range-error" class="error" role="alert" hidden></p>
+</section>
+<section id="analysis-panel" role="tabpanel" aria-labelledby="tab-market" tabindex="0">
+<div class="section-title"><div><h2 id="panel-title"></h2><p id="panel-note"></p></div><span id="latest-date" class="badge"></span></div>
+<div id="metrics" class="metrics metric-grid"></div><div id="charts" class="charts"></div>
+<details class="panel data-details"><summary>查看所选区间明细 <span id="row-count"></span></summary><div class="table-wrap"><table><thead id="detail-head"></thead><tbody id="detail-body"></tbody></table></div></details>
+<details id="monthly-details" class="panel data-details" hidden><summary>查看月度出库明细 <span id="monthly-row-count"></span></summary><p class="monthly-note">整月数值按统计月与所选日期相交展示，不拆分成日频，也不与周度交割相加。</p><div class="table-wrap"><table><thead><tr><th>统计月</th><th>出库量（千克）</th><th>Wind 原统计日期</th></tr></thead><tbody id="monthly-detail-body"></tbody></table></div></details>
+</section>
+<details class="panel sources"><summary>数据来源、更新状态与研究边界</summary><p id="source-info"></p><p id="generation-info"></p><p>缺失数据保留空白，真实零值保留为零。统计日期不是发布时间。周频与月频数据不扩展为每日观测；月度出库量不与周度交割量合计。手数与重量分别记录，未做单双边折算。</p><p>递延费页展示支付方向与交收记录。缺少历史结算价、费率及成本参数，不能据此计算策略收益。黄金拆借参考费率不能替代递延补偿费率。</p></details>
+</div>
+<footer class="page-footer"><span>国内金银观察 <b>·</b> 上海黄金交易所</span><span id="schedule-status">数据随本地校验结果同步</span></footer>
+</main></div></body></html>
+
+
